@@ -22,7 +22,7 @@ jobs:
     - name: Install additional dependencies (Linux)
       if: inputs.additional-deb-packages != ''
       run: sudo apt-get update && sudo apt-get -y install ${{ inputs.additional-deb-packages }}
-    - uses: actions/checkout@v3
+    - uses: actions/checkout@v6
     - uses: stellar/actions/rust-cache@main
     - run: rustup update
     - uses: stellar/binaries@v21
