@@ -20,7 +20,6 @@ runs:
         cargo-target-global-${{ github.workflow }}-${{ github.job }}-${{ strategy.job-index }}-${{ github.sha }}
       restore-keys: |
         cargo-target-global-${{ github.workflow }}-${{ github.job }}-${{ strategy.job-index }}-
-        cargo-target-global-${{ github.workflow }}-${{ github.job }}-
   - shell: bash
     env:
       SCCACHE_VERSION: v0.4.1
@@ -64,7 +63,6 @@ runs:
         cargo-sccache-${{ github.workflow }}-${{ github.job }}-${{ strategy.job-index }}-${{ github.sha }}
       restore-keys: |
         cargo-sccache-${{ github.workflow }}-${{ github.job }}-${{ strategy.job-index }}-
-        cargo-sccache-${{ github.workflow }}-${{ github.job }}-
   - if: github.ref_protected
     shell: bash
     run: rm -fr ~/.cache/sccache
